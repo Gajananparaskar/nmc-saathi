@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  grievance-bot:
+    build: .
+    image: nmc-saathi:latest
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      # persist the SQLite DB across container restarts/rebuilds
+      - grievance_data:/app/data_store
+    environment:
+      - FLASK_DEBUG=0
+
+volumes:
+  grievance_data:
